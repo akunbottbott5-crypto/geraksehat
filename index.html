@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GerakSehat - Pusat Olahraga & Kebugaran Modern</title>
+  <!-- Font Outfit untuk kesan lebih modern dan sporty -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* RESET & NEW COLOR PALETTE */
+    :root {
+      --emerald-dark: #064E3B;
+      --emerald-mid: #047857;
+      --lime-accent: #84CC16;
+      --lime-hover: #65A30D;
+      --slate-bg: #F1F5F9;
+      --mint-tint: #ECFDF5;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-lime {
+      background-color: var(--lime-accent);
+      color: var(--text-dark);
+      padding: 13px 26px;
+      font-size: 0.95rem;
+    }
+
+    .btn-lime:hover {
+      background-color: var(--lime-hover);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 24px;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--lime-accent);
+      color: var(--lime-accent);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald-dark);
+      color: var(--white);
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-mid);
+    }
+
+    .btn-sm {
+      padding: 8px 18px;
+      font-size: 0.85rem;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: var(--emerald-dark);
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--white);
+      font-size: 1.5rem;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--lime-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a:not(.btn) {
+      color: #D1FAE5;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--lime-accent);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, #022C22 100%);
+      color: var(--white);
+      padding: 72px 0;
+    }
+
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(132, 204, 22, 0.18);
+      color: var(--lime-accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: var(--lime-accent);
+    }
+
+    .hero-text p {
+      color: #A7F3D0;
+      font-size: 1rem;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 4px solid rgba(132, 204, 22, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* PILIHAN CABANG OLAHRAGA */
+    .sports-section {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      color: var(--emerald-dark);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .sports-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .sport-card {
+      background-color: var(--white);
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid var(--emerald-mid);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sport-card:hover {
+      transform: translateY(-6px);
+      border-top-color: var(--lime-accent);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .card-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* GAYA KHUSUS KARTU OLAHRAGA PEDAL */
+    .pedal-sport-card {
+      background-color: #0F2922;
+      color: #ECFDF5;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid #14532D;
+      box-shadow: 0 12px 26px rgba(15, 41, 34, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pedal-sport-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--lime-accent);
+      box-shadow: 0 18px 32px rgba(15, 41, 34, 0.24);
+    }
+
+    .pedal-media {
+      position: relative;
+    }
+
+    .pedal-media img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pedal-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: var(--lime-accent);
+      color: var(--text-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pedal-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: left;
+    }
+
+    .pedal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--lime-accent);
+      margin-bottom: 6px;
+    }
+
+    .pedal-content h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .pedal-content p {
+      font-size: 0.88rem;
+      color: #A7F3D0;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .pedal-link {
+      align-self: flex-start;
+      color: var(--lime-accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .pedal-link:hover {
+      color: var(--white);
+      transform: translateX(4px);
+    }
+
+    /* BOOKING SECTION */
+    .booking-section {
+      background-color: var(--slate-bg);
+      padding: 80px 0 100px;
+    }
+
+    .booking-box {
+      background-color: var(--white);
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      background-color: var(--slate-bg);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--emerald-mid);
+      background-color: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">Gerak<span>Sehat</span>.</a>
+      <nav class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#cabang">Cabang Olahraga</a>
+        <a href="#pelatih">Pelatih</a>
+        <a href="#booking">Booking</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#hubungi">Reting Kami</a>
+        <a href="#booking" class="btn btn-lime btn-sm">Daftar Sekarang</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="hero">
+    <div class="container hero-container">
+      <div class="hero-text">
+        <span class="badge">Pusat Kebugaran & Olahraga Terlengkap</span>
+        <h1>Bergerak Setiap Hari,<br>Hidup Lebih <span>Bertenaga</span></h1>
+        <p>
+          Dari lapangan futsal sampai kolam renang, GerakAktif menyediakan fasilitas lengkap dan pelatih berpengalaman untuk semua usia. Pilih cabang olahraga favoritmu, booking jadwalnya, dan mulai bergerak hari ini.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-lime">Booking Sekarang</a>
+          <a href="#cabang" class="btn btn-outline">Lihat Fasilitas</a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="aplan.jpg" alt="Aktivitas Olahraga GerakAktif">
+      </div>
+    </div>
+  </section>
+
+  <!-- PILIHAN CABANG OLAHRAGA -->
+  <section id="cabang" class="sports-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Pilihan Cabang Olahraga</h2>
+        <p class="section-subtitle">Temukan fasilitas olahraga berstandar tinggi sesuai minat dan kebutuhan kebugaran Anda</p>
+      </div>
+      
+      <div class="sports-grid">
+        <!-- Card 1: Futsal -->
+        <div class="sport-card">
+          <div class="card-img">
+            <img src="futsal.jpg" alt="Futsal">
+          </div>
+          <div class="card-body">
+            <h3>Futsal</h3>
+            <p>Lapangan sintetis dengan lampu terang, cocok untuk latihan tim maupun main santai.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Basket -->
+        <div class="sport-card">
+          <div class="card-img">
+            <img src="basket.jpg" alt="Basket">
+          </div>
+          <div class="card-body">
+            <h3>Basket</h3>
+            <p>Ring standar kompetisi dan kelas dasar dribble, passing, serta tembakan untuk pemula.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Renang -->
+        <div class="sport-card">
+          <div class="card-img">
+            <img src="renang.jpg" alt="Renang">
+          </div>
+          <div class="card-body">
+            <h3>Renang</h3>
+            <p>Kolam bersih dengan kelas anak dan dewasa, didampingi pelatih dan penjaga kolam.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Badminton -->
+        <div class="sport-card">
+          <div class="card-img">
+            <img src="badminton.jpg" alt="Badminton">
+          </div>
+          <div class="card-body">
+            <h3>Badminton</h3>
+            <p>Empat lapangan dalam ruangan dengan lantai karpet yang aman untuk sendi.</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Olahraga Pedal (Struktur HTML & Gaya Berbeda) -->
+        <article class="pedal-sport-card">
+          <div class="pedal-media">
+            <img src="bersepeda.jpg" alt="Olahraga Pedal">
+            <span class="pedal-badge">Indoor Cycling</span>
+          </div>
+          <div class="pedal-content">
+            <div class="pedal-meta">
+              <span>45 Menit</span>
+              <span>•</span>
+              <span>Kardio &amp; Kaki</span>
+            </div>
+            <h3>Olahraga Sepeda</h3>
+            <p>Latihan bersepeda terukur dengan pengaturan beban bertahap untuk melatih stamina, daya tahan jantung, dan kekuatan otot kaki.</p>
+            <a href="#booking" class="pedal-link">Pilih Kelas Pedal →</a>
+          </div>
+        </article>
+
+        <!-- Card 6: Gym dan Kebugaran -->
+        <div class="sport-card">
+          <div class="card-img">
+            <img src="gym.jpg" alt="Gym dan Kebugaran">
+          </div>
+          <div class="card-body">
+            <h3>Gym dan Kebugaran</h3>
+            <p>Alat latihan beban dan kardio lengkap, dengan program latihan sesuai targetmu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Booking Lapangan atau Ruangan olahraga</h2>
+        <p class="section-subtitle">Isi data diri di bawah ini untuk mengamankan jadwal latihan Anda</p>
+      </div>
+      
+      <div class="booking-box">
+        <!-- Form -->
+        <form class="booking-form">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" placeholder="Masukkan nama lengkap Anda" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp / Telepon</label>
+            <input type="tel" placeholder="Contoh: 08123456789" required>
+          </div>
+          <div class="form-group">
+            <label>Alamat Email</label>
+            <input type="email" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Cabang Olahraga</label>
+            <select required>
+              <option value="" disabled selected>Pilih cabang olahraga</option>
+              <option value="futsal">Futsal</option>
+              <option value="basket">Basket</option>
+              <option value="renang">Renang</option>
+              <option value="badminton">Badminton</option>
+              <option value="olahraga-pedal">Olahraga Pedal</option>
+              <option value="gym">Gym dan Kebugaran</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-emerald">Booking Sekarang</button>
+        </form>
+
+        <!-- Map Embed -->
+        <div class="booking-map">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15823.83404151763!2d112.42623715!3d-7.4698359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e780e27c63c993f%3A0x600b010164a9a993!2sAlun-Alun%20Kota%20Mojokerto!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
